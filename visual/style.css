@@ -1,0 +1,625 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* KONYA - KITAP DAGITIM SISTEMI */
+
+:root {
+    --primary: #0F5D46;
+    --sidebar: #103C35;
+    --turquoise: #2AA7A1;
+    --mint: #DDF3F1;
+    --cream: #F7F3ED;
+    --white: #FFFFFF;
+    --gold: #C9A227;
+    --text: #1F2937;
+    --muted: #84918A;
+    --border: #E5EAE6;
+    --shadow: 0 4px 20px rgba(16, 60, 53, 0.05);
+}
+
+/* GENEL SAYFA */
+
+.stApp {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+#MainMenu, footer {
+    visibility: hidden;
+}
+
+.block-container {
+    max-width: 1800px;
+    padding: 1.8rem 2rem;
+}
+
+/* SOL NAVIGASYON */
+
+[data-testid="stSidebar"] {
+    background: var(--sidebar);
+    border-right: none;
+}
+
+[data-testid="stSidebarContent"] {
+    padding: 12px;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #FFFFFF;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 6px 28px;
+}
+
+.brand-logo {
+    background: #2AA7A1;
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.brand-name {
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand-description {
+    color: #A5C5BA;
+    font-size: 11px;
+}
+
+.menu-label {
+    color: #9DBBB2;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin: 22px 8px 12px;
+}
+
+/* NAVIGASYON SECENEKLERI */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 8px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 12px;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #20554A;
+}
+
+[data-testid="stSidebar"] label:has(input:checked) {
+    background: #2AA7A1;
+}
+
+.sidebar-footer {
+    border-top: 1px solid #326056;
+    margin-top: 35px;
+    padding: 18px 8px;
+    color: #B6D2C8;
+    font-size: 12px;
+}
+
+/* SAYFA BASLIKLARI */
+
+.page-title {
+    font-size: 28px;
+    color: var(--text);
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: -1px;
+}
+
+.page-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+/* GENEL KART TASARIMI */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* OKUL KARTLARI */
+
+.school-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 17px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.school-card:hover {
+    border-color: var(--turquoise);
+    box-shadow: 0 6px 20px rgba(42, 167, 161, 0.10);
+}
+
+.school-card.selected {
+    border: 1.5px solid var(--turquoise);
+    background: #FAFDFC;
+}
+
+.school-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.school-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--mint);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.school-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.school-district {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.school-details {
+    border-top: 1px solid var(--border);
+    margin-top: 14px;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* DURUM ETIKETLERI */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.status-waiting {
+    background: #F5EDD3;
+    color: #927516;
+}
+
+.status-ready {
+    background: #DDF3F1;
+    color: #0F5D46;
+}
+
+.status-center {
+    background: #EDE4C8;
+    color: #80681B;
+}
+
+/* ISTATISTIK KARTLARI */
+
+.metric-card {
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 20px;
+    padding: 22px;
+    min-height: 125px;
+    box-shadow: var(--shadow);
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.metric-value {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    color: var(--primary);
+    font-weight: 800;
+    margin-top: 8px;
+    letter-spacing: -1px;
+}
+
+.metric-description {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.metric-card.mint {
+    background: #DDF3F1;
+    border-color: #DDF3F1;
+}
+
+.metric-card.green {
+    background: #103C35;
+    border-color: #103C35;
+}
+
+.metric-card.green .metric-value {
+    color: #FFFFFF;
+}
+
+.metric-card.green .metric-label,
+.metric-card.green .metric-description {
+    color: #B6D2C8;
+}
+
+/* BUTONLAR */
+
+.stButton > button {
+    background: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    min-height: 43px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: #187A60;
+    border-color: #187A60;
+    color: white;
+    box-shadow: 0 4px 15px rgba(15, 93, 70, 0.15);
+}
+
+.stButton > button:disabled {
+    background: #E5EAE6;
+    color: #84918A;
+    border-color: #E5EAE6;
+}
+
+/* ARAMA VE FILTRELER */
+
+[data-testid="stTextInput"] input {
+    background: white;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+[data-testid="stSelectbox"] div[data-baseweb="select"] {
+    border-radius: 10px;
+}
+
+[data-testid="stNumberInput"] input {
+    border-radius: 10px;
+}
+
+[data-testid="stTextInput"] label,
+[data-testid="stSelectbox"] label,
+[data-testid="stNumberInput"] label,
+[data-testid="stSlider"] label {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* HARITA */
+
+.map-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.map-title {
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.map-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.map-legend {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+iframe {
+    border-radius: 16px;
+    border: none;
+}
+
+/* DAGITIM SIRALAMASI */
+
+.timeline {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 22px 30px;
+    border-left: 2px solid #DDEAE4;
+    margin-left: 9px;
+}
+
+.timeline-item:last-child {
+    border-left: 2px solid transparent;
+    padding-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 0;
+    left: -11px;
+    width: 20px;
+    height: 20px;
+    background: var(--turquoise);
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--turquoise);
+}
+
+.timeline-name {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.timeline-detail {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* ACO ANALIZI */
+
+.analysis-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 16px;
+}
+
+.analysis-label {
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+[data-testid="stPlotlyChart"] {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* SEKMELER */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 14px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--primary);
+}
+
+/* BOS SONUC DURUMU */
+
+.empty-state {
+    text-align: center;
+    padding: 35px 20px;
+    border: 1px dashed #C9D9D1;
+    border-radius: 16px;
+    background: #FAFCFA;
+}
+
+.empty-state h3 {
+    font-size: 16px;
+    color: var(--primary);
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* KAYDIRMA CUBUGU */
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B6CFC4;
+    border-radius: 8px;
+}
+
+/* KUCUK EKRANLAR */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .metric-value {
+        font-size: 24px;
+    }
+
+    .school-card {
+        padding: 12px;
+    }
+}
+
+/* ROTA PLANLAMA EKRANI */
+
+[data-testid="stSidebar"] {
+    min-width: 230px;
+    max-width: 230px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label
+[data-testid="stMarkdownContainer"] p {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"]
+label > div:first-child {
+    display: none;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    min-height: 46px;
+}
+
+[data-testid="stMainBlockContainer"] {
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
+}
+
+[data-testid="stSegmentedControl"] button {
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 16px;
+}
+
+[data-testid="stSidebar"] button {
+    color: white;
+}
+
+.school-card {
+    margin-bottom: 2px;
+}
+
+.school-card.selected {
+    border: 1.5px solid #2AA7A1;
+    background: #F1FAF7;
+}
+
+.stButton > button {
+    min-height: 36px;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: #84918A;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: 'Manrope', sans-serif;
+    color: #0F5D46;
+    font-weight: 800;
+}
+
+[data-testid="stProgress"] div[role="progressbar"] > div {
+    background-color: #2AA7A1;
+}
+
+[data-testid="stDownloadButton"] button {
+    border-radius: 10px;
+    border: 1px solid #0F5D46;
+    color: #0F5D46;
+    font-weight: 600;
+}
+[data-testid="stSidebar"] [data-testid="stAlert"] p,
+[data-testid="stSidebar"] [data-testid="stAlert"] span,
+[data-testid="stSidebar"] [data-testid="stAlert"] div {
+    color: #103C35 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stAlert"] {
+    border-radius: 10px !important;
+}

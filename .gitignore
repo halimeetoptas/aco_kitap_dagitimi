@@ -1,0 +1,9 @@
+.venv/
+.env
+.streamlit/secrets.toml
+__pycache__/
+.ipynb_checkpoints/
+figure/
+data/koordinatlar.json
+data/mesafe_matrisi.npy
+data/rota_bilgileri.json
